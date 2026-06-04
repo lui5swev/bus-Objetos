@@ -138,7 +138,7 @@ class TestDespachador:
     def test_cp_despachador_20_pila_vacia_pop(self):
         """Hacer pop de una pila vacía retorna la constante configurada en la pila."""
         self.servidor.crear_objeto("stack", "p1")
-        assert self.despachador.procesar_comando({"object": "stack", "operation": "pop", "id": "p1", "data": ""})["data"] == "EMPTY_STRUCTURE"
+        assert self.despachador.procesar_comando({"object": "stack", "operation": "pop", "id": "p1", "data": ""})["data"] == "ERROR_EMPTY_STRUCTURE"
 
     # --- GRUPO 5: Despacho a Árbol (tree) ---
     def test_cp_despachador_21_arbol_insert(self):

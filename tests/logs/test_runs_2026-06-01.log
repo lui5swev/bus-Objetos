@@ -1,0 +1,164 @@
+
+======================================================
+=== Ejecución iniciada a las: 17:17:09 ===
+======================================================
+
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_01_insertar_raiz -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_02_insertar_menor_izquierdo -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_03_insertar_mayor_derecho -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_04_insertar_duplicado_excepcion -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_05_insertar_nulo_excepcion -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_06_insertar_multiples_niveles -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_07_buscar_en_arbol_vacio -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_08_buscar_raiz -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_09_buscar_hoja -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_10_buscar_inexistente -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_11_buscar_valores_negativos -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_12_eliminar_hoja -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_13_eliminar_nodo_con_un_hijo -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_14_eliminar_nodo_con_dos_hijos -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_15_eliminar_raiz -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_16_eliminar_inexistente -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_17_eliminar_en_arbol_vacio -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_18_inorden_vacio -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_19_inorden_un_elemento -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_20_inorden_ordenado -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_21_inorden_cadenas -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_22_inorden_tras_eliminar -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_23_altura_vacio -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_24_altura_raiz -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_25_altura_lineal -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_26_altura_balanceado -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_27_altura_tras_eliminar -> PASSED
+[17:17:09] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_28_buscar_valor_nulo_lanza_error -> FAILED
+
+=== Fin de Ejecución con estado: 1 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 17:19:33 ===
+======================================================
+
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_01_insertar_raiz -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_02_insertar_menor_izquierdo -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_03_insertar_mayor_derecho -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_04_insertar_duplicado_excepcion -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_05_insertar_nulo_excepcion -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_06_insertar_multiples_niveles -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_07_buscar_en_arbol_vacio -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_08_buscar_raiz -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_09_buscar_hoja -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_10_buscar_inexistente -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_11_buscar_valores_negativos -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_12_eliminar_hoja -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_13_eliminar_nodo_con_un_hijo -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_14_eliminar_nodo_con_dos_hijos -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_15_eliminar_raiz -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_16_eliminar_inexistente -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_17_eliminar_en_arbol_vacio -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_18_inorden_vacio -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_19_inorden_un_elemento -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_20_inorden_ordenado -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_21_inorden_cadenas -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_22_inorden_tras_eliminar -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_23_altura_vacio -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_24_altura_raiz -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_25_altura_lineal -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_26_altura_balanceado -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_27_altura_tras_eliminar -> PASSED
+[17:19:33] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_28_buscar_valor_nulo_lanza_error -> FAILED
+
+=== Fin de Ejecución con estado: 1 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 17:24:54 ===
+======================================================
+
+[17:24:54] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_recorrer_inorden_mostrar -> PASSED
+
+=== Fin de Ejecución con estado: 0 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 17:25:32 ===
+======================================================
+
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_01_insertar_raiz -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_02_insertar_menor_izquierdo -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_03_insertar_mayor_derecho -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_04_insertar_duplicado_excepcion -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_05_insertar_nulo_excepcion -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_06_insertar_multiples_niveles -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_07_buscar_en_arbol_vacio -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_08_buscar_raiz -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_09_buscar_hoja -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_10_buscar_inexistente -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_11_buscar_valores_negativos -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_12_eliminar_hoja -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_13_eliminar_nodo_con_un_hijo -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_14_eliminar_nodo_con_dos_hijos -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_15_eliminar_raiz -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_16_eliminar_inexistente -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_17_eliminar_en_arbol_vacio -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_18_inorden_vacio -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_19_inorden_un_elemento -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_20_inorden_ordenado -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_21_inorden_cadenas -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_22_inorden_tras_eliminar -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_23_altura_vacio -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_24_altura_raiz -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_25_altura_lineal -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_26_altura_balanceado -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_27_altura_tras_eliminar -> PASSED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_28_buscar_valor_nulo_lanza_error -> FAILED
+[17:25:32] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_recorrer_inorden_mostrar -> PASSED
+
+=== Fin de Ejecución con estado: 1 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 17:26:01 ===
+======================================================
+
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_01_insertar_raiz -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_02_insertar_menor_izquierdo -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_03_insertar_mayor_derecho -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_04_insertar_duplicado_excepcion -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_05_insertar_nulo_excepcion -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_06_insertar_multiples_niveles -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_07_buscar_en_arbol_vacio -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_08_buscar_raiz -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_09_buscar_hoja -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_10_buscar_inexistente -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_11_buscar_valores_negativos -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_12_eliminar_hoja -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_13_eliminar_nodo_con_un_hijo -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_14_eliminar_nodo_con_dos_hijos -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_15_eliminar_raiz -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_16_eliminar_inexistente -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_17_eliminar_en_arbol_vacio -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_18_inorden_vacio -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_19_inorden_un_elemento -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_20_inorden_ordenado -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_21_inorden_cadenas -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_22_inorden_tras_eliminar -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_23_altura_vacio -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_24_altura_raiz -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_25_altura_lineal -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_26_altura_balanceado -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_27_altura_tras_eliminar -> PASSED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_cp_arbol_28_buscar_valor_nulo_lanza_error -> FAILED
+[17:26:01] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_recorrer_inorden_mostrar -> PASSED
+
+=== Fin de Ejecución con estado: 1 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 17:45:45 ===
+======================================================
+
+[17:45:45] [UNIT] tests/unit/test_tree.py::TestArbolBinarioBusqueda::test_arbol_balanceado_inorden -> FAILED
+
+=== Fin de Ejecución con estado: 1 ===
+

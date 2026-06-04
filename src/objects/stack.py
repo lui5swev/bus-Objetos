@@ -16,9 +16,12 @@ class DynamicStack:
         self.lock = threading.Lock()
 
     def push(self, value: Any) -> None:
-        """RF10: Push value."""
+        """RF10: Push value. Rechaza valores negativos."""
         if value is None:
-            raise ValueError("El valor no puede ser None")
+            raise ValueError("ERROR_VALOR_INVALIDO")
+
+        if isinstance(value, (int, float)) and value < 0:
+            raise ValueError("ERROR_VALOR_NEGATIVO")
 
         new_node = Node(value)
         with self.lock:

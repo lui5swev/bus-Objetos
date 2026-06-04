@@ -54,7 +54,7 @@ class TestSerializer:
             "data": "Success"
         }
         result = Serializer.serialize(response_dict)
-        assert result == "List|Append|Req123|Success\n"
+        assert result == "OK|\n"
 
     def test_cp_serializador_08_serializar_error(self):
         """RF23: Formatear respuesta de error."""
@@ -65,7 +65,7 @@ class TestSerializer:
             "data": "EMPTY_STRUCTURE"
         }
         result = Serializer.serialize(response_dict)
-        assert result == "Stack|Pop|Req999|EMPTY_STRUCTURE\n"
+        assert result == "ERROR|EMPTY_STRUCTURE\n"
 
     def test_cp_serializador_09_serializar_diccionario_incompleto(self):
         """RF22: Formatear cuando el diccionario le faltan llaves (manejo de defaults)."""
@@ -73,13 +73,13 @@ class TestSerializer:
             "id": "Req1"
         }
         result = Serializer.serialize(response_dict)
-        assert result == "||Req1|\n"
+        assert result == "OK|\n"
 
     def test_cp_serializador_10_serializar_diccionario_vacio(self):
         """RF22: Formatear diccionario completamente vacío (límite inferior)."""
         response_dict = {}
         result = Serializer.serialize(response_dict)
-        assert result == "|||\n"
+        assert result == "OK|\n"
 
     def test_cp_serializador_11_serializar_diccionario_nulo(self):
         """RF22: Intentar serializar un diccionario nulo (None)."""

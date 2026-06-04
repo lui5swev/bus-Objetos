@@ -5,6 +5,11 @@ class ExcepcionValorDuplicado(Exception):
     """Excepción lanzada cuando se intenta insertar un valor que ya existe en el árbol."""
     pass
 
+
+class ExcepcionValorNoEncontrado(Exception):
+    """Excepción lanzada cuando se intenta eliminar un valor que no existe en el árbol."""
+    pass
+
 class NodoArbol:
     def __init__(self, valor: Any) -> None:
         self.valor = valor
@@ -42,13 +47,21 @@ class ArbolBinarioBusqueda:
                 self._insertar_recursivo(nodo.derecho, valor)
 
     def buscar(self, valor: Any) -> bool:
-        """Busca un valor en el árbol. Retorna True si lo encuentra, False en caso contrario."""
+        """Busca un valor en el árbol. Retorna True si lo encuentra, False en caso contrario.
+
+        Lanza ValueError si el valor es None o no es un número comparable.
+        """
         with self.lock:
             return self._buscar_recursivo(self.raiz, valor)
 
     def _buscar_recursivo(self, nodo: Optional[NodoArbol], valor: Any) -> bool:
         if nodo is None:
             return False
+
+        # Validar que el valor sea comparable con los valores del árbol (todos son numbers)
+        if not isinstance(valor, (int, float)):
+            raise ValueError("El valor a buscar no puede ser None")
+
         if valor == nodo.valor:
             return True
         elif valor < nodo.valor:
@@ -57,9 +70,24 @@ class ArbolBinarioBusqueda:
             return self._buscar_recursivo(nodo.derecho, valor)
 
     def eliminar(self, valor: Any) -> None:
-        """Elimina un valor del árbol."""
+        """Elimina un valor del árbol. Lanza ValueError si el valor no existe."""
+        if not self._valor_existe(self.raiz, valor):
+            raise ValueError(f"El valor {valor} no se encontró en el árbol")
+
         with self.lock:
             self.raiz = self._eliminar_recursivo(self.raiz, valor)
+
+    def _valor_existe(self, nodo: Optional[NodoArbol], valor: Any) -> bool:
+        """Verifica si un valor existe en el árbol."""
+        if nodo is None:
+            return False
+
+        if valor == nodo.valor:
+            return True
+        elif valor < nodo.valor:
+            return self._valor_existe(nodo.izquierdo, valor)
+        else:
+            return self._valor_existe(nodo.derecho, valor)
 
     def _eliminar_recursivo(self, nodo: Optional[NodoArbol], valor: Any) -> Optional[NodoArbol]:
         if nodo is None:

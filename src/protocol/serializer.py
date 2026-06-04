@@ -2,6 +2,30 @@ from typing import Dict, Union
 
 INVALID_MESSAGE = -1
 
+ERROR_ALIASES = {
+    "ERROR_NO_EXISTE": "INSTANCE_NOT_FOUND",
+    "ERROR_YA_EXISTE": "SERVER_ERROR",
+    "ERROR_TIPO_DESCONOCIDO": "INVALID_OBJECT",
+    "ERROR_OPERACION_INVALIDA": "INVALID_OPERATION",
+    "ERROR_VALOR_DUPLICADO": "DUPLICATE_VALUE",
+    "ERROR_VALOR_NO_ENCONTRADO": "NOT_FOUND",
+    "ERROR_EMPTY_STRUCTURE": "EMPTY_STRUCTURE",
+    "ERROR_OUT_OF_BOUNDS": "OUT_OF_BOUNDS",
+    "ERROR_INTERNO": "SERVER_ERROR",
+    "ERROR_VALOR_INVALIDO": "INVALID_OPERATION",
+    "ERROR_VALOR_NEGATIVO": "INVALID_OPERATION",
+}
+
+EMPTY_OK_OPERATIONS = {
+    "append",
+    "insert",
+    "push",
+    "remove",
+    "clear",
+    "destroy",
+    "delete",
+}
+
 
 class Serializer:
     @staticmethod
@@ -41,12 +65,32 @@ class Serializer:
 
     @staticmethod
     def serialize(response_dict: Dict[str, str]) -> str:
-        """RF22/RF23: Format success/error responses.
-        Expected Output Format: Object|Operation|ID|Data\n
+        """RF23/RF24: Format official protocol responses.
+
+        Expected output format according to Etapa 1:
+        - OK|dato\n
+        - ERROR|codigo\n
+
+        The dispatcher still returns an internal dictionary with object,
+        operation, id and data so existing component boundaries remain simple.
         """
-        obj = response_dict.get("object", "")
-        op = response_dict.get("operation", "")
+        op = response_dict.get("operation", "").lower()
         req_id = response_dict.get("id", "")
         data = response_dict.get("data", "")
 
-        return f"{obj}|{op}|{req_id}|{data}\n"
+        if data.startswith("ERROR"):
+            code = ERROR_ALIASES.get(data, data.removeprefix("ERROR_"))
+            return f"ERROR|{code}\n"
+
+        if data in ERROR_ALIASES.values():
+            return f"ERROR|{data}\n"
+
+        if data == "OK":
+            if op == "create":
+                return f"OK|{req_id}\n"
+            return "OK|\n"
+
+        if op in EMPTY_OK_OPERATIONS:
+            return "OK|\n"
+
+        return f"OK|{data}\n"

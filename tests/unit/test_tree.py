@@ -143,8 +143,10 @@ class TestArbolBinarioBusqueda:
     def test_cp_arbol_20_inorden_ordenado(self):
         """Recorrido inorden retorna los elementos numéricos ordenados de menor a mayor."""
         valores = [50, 30, 70, 20, 40, 60, 80]
+        print("Insertando valores:", valores)
         for v in valores:
             self.arbol.insertar(v)
+        print("Recorrido inorden:", self.arbol.inorden())
         assert self.arbol.inorden() == sorted(valores)
 
     def test_cp_arbol_21_inorden_cadenas(self):
