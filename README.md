@@ -1,6 +1,6 @@
 # Bus de Objetos
 
-[![Python application CI/CD](https://github.com/<usuario>/<repo>/actions/workflows/python-app.yml/badge.svg)](https://github.com/<usuario>/<repo>/actions/workflows/python-app.yml)
+[![Python application CI/CD](https://github.com/lui5swev/bus-Objetos/actions/workflows/python-app.yml/badge.svg)](https://github.com/lui5swev/bus-Objetos/actions/workflows/python-app.yml)
 
 Proyecto Python del Bus de Objetos Distribuido. La pauta original esta escrita para C, Unity, pthreads, gcov/lcov y Valgrind; en esta version se usan equivalentes tecnicamente validos para Python.
 
@@ -44,6 +44,8 @@ Ejecutar el pipeline local completo:
 make ci
 ```
 
+En GitHub Actions, el pipeline publica los artefactos `coverage-report` y `ci-logs` en cada ejecucion. Los logs se generan por etapa para diagnosticar con precision fallos de compilacion, regresion, concurrencia, cobertura o comprobacion de recursos.
+
 Limpiar artefactos locales:
 
 ```bash
@@ -61,4 +63,4 @@ make clean
 | pthread/Helgrind | `threading`, `Barrier`, captura de excepciones, `join(timeout)` e invariantes finales. |
 | Valgrind | `ResourceWarning` como error y `tracemalloc`. Valgrind real solo aplicaria si se agregan extensiones nativas. |
 
-El workflow de GitHub Actions se ejecuta en `push` y `pull_request`. El badge usa placeholders porque no se puede inferir con certeza el usuario/repositorio remoto desde este entorno.
+El workflow de GitHub Actions se ejecuta en `push` y `pull_request`, y el badge apunta al repositorio `lui5swev/bus-Objetos`.

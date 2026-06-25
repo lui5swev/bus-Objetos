@@ -1,6 +1,6 @@
 PYTHON ?= python
 PYTEST := $(PYTHON) -m pytest
-FLAKE8 := $(PYTHON) -m flake8
+FLAKE8 := $(PYTHON) -m flake8 --jobs=1
 
 .PHONY: compile lint test regresion test_concurrency coverage resource_check valgrind ci clean
 
