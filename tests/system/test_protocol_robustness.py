@@ -78,7 +78,7 @@ def test_protocolo_caso1_sin_separadores(server):
     print(f"Mensaje válido posterior: {response2}")
     assert response2 != "", "Servidor no respondió a mensaje válido posterior"
     
-    print("✅ CASO 1 PASÓ: Servidor maneja correctamente mensaje sin separadores\n")
+    print("CASO 1 PASÓ: Servidor maneja correctamente mensaje sin separadores\n")
 
 
 # =====================================================
@@ -111,7 +111,7 @@ def test_protocolo_caso2_tipo_invalido(server):
     response2 = raw_socket_send(mensaje_valido)
     assert response2 != "", "Servidor no respondió a mensaje válido posterior"
     
-    print("✅ CASO 2 PASÓ: Servidor rechaza tipo de objeto inválido\n")
+    print("CASO 2 PASÓ: Servidor rechaza tipo de objeto inválido\n")
 
 
 # =====================================================
@@ -145,7 +145,7 @@ def test_protocolo_caso3_id_inexistente(server):
     response2 = raw_socket_send(mensaje_valido)
     assert response2 != "", "Servidor no respondió a mensaje válido posterior"
     
-    print("✅ CASO 3 PASÓ: Servidor rechaza ID inexistente\n")
+    print("CASO 3 PASÓ: Servidor rechaza ID inexistente\n")
 
 
 # =====================================================
@@ -185,7 +185,7 @@ def test_protocolo_caso4_estructura_vacia(server):
     response2 = raw_socket_send(mensaje_valido)
     assert response2 != "", "Servidor no respondió a mensaje válido posterior"
     
-    print("✅ CASO 4 PASÓ: Servidor rechaza operación en estructura vacía\n")
+    print("CASO 4 PASÓ: Servidor rechaza operación en estructura vacía\n")
 
 
 # =====================================================
@@ -231,7 +231,7 @@ def test_protocolo_caso5_indice_fuera_rango(server):
     response2 = raw_socket_send(mensaje_valido)
     assert response2 != "", "Servidor no respondió a mensaje válido posterior"
     
-    print("✅ CASO 5 PASÓ: Servidor rechaza índice fuera de rango\n")
+    print("CASO 5 PASÓ: Servidor rechaza índice fuera de rango\n")
 
 
 # =====================================================
@@ -267,7 +267,7 @@ def test_protocolo_bombardeo_mensajes(server):
     response = raw_socket_send("LIST|CREATE|0|\n")
     assert "OK" in response or "ERROR" not in response.split('|')[0] if response else False
     
-    print("✅ BOMBARDEO COMPLETADO: Servidor resistió todos los mensajes malformados\n")
+    print("BOMBARDEO COMPLETADO: Servidor resistió todos los mensajes malformados\n")
 
 
 if __name__ == "__main__":

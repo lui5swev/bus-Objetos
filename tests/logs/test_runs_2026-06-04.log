@@ -2385,3 +2385,87 @@
 
 === Fin de Ejecución con estado: 1 ===
 
+
+======================================================
+=== Ejecución iniciada a las: 19:46:29 ===
+======================================================
+
+[19:46:30] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_01_creacion_masiva_competitiva -> FAILED
+[19:46:30] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_02_escritura_concurrente_misma_lista -> PASSED
+[19:46:30] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_03_apilado_concurrente_misma_pila -> PASSED
+[19:46:30] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_04_insercion_concurrente_arbol -> PASSED
+[19:46:30] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_05_aislamiento_operaciones_independientes -> PASSED
+[19:46:31] [SYSTEM] tests/system/test_end_to_end.py::test_flujo1_list_completo -> PASSED
+[19:46:31] [SYSTEM] tests/system/test_end_to_end.py::test_flujo2_stack_lifo -> PASSED
+[19:46:31] [SYSTEM] tests/system/test_end_to_end.py::test_flujo3_tree_bst -> PASSED
+[19:46:31] [SYSTEM] tests/system/test_end_to_end.py::test_flujo4_multi_instancia -> PASSED
+[19:46:31] [SYSTEM] tests/system/test_end_to_end.py::test_flujo5_operaciones_rf_pendientes -> PASSED
+[19:46:31] [SYSTEM] tests/system/test_performance.py::test_benchmark_1_cliente -> PASSED
+[19:46:32] [SYSTEM] tests/system/test_performance.py::test_benchmark_5_clientes -> PASSED
+[19:46:33] [SYSTEM] tests/system/test_performance.py::test_benchmark_10_clientes -> PASSED
+[19:46:34] [SYSTEM] tests/system/test_performance.py::test_degradacion_latencia -> PASSED
+[19:46:35] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso1_sin_separadores -> PASSED
+[19:46:35] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso2_tipo_invalido -> PASSED
+[19:46:35] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso3_id_inexistente -> PASSED
+[19:46:35] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso4_estructura_vacia -> PASSED
+[19:46:35] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso5_indice_fuera_rango -> PASSED
+[19:46:46] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_bombardeo_mensajes -> FAILED
+
+=== Fin de Ejecución con estado: 1 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 19:56:09 ===
+======================================================
+
+[19:56:09] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_01_creacion_masiva_competitiva -> FAILED
+[19:56:09] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_02_escritura_concurrente_misma_lista -> PASSED
+[19:56:09] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_03_apilado_concurrente_misma_pila -> PASSED
+[19:56:10] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_04_insercion_concurrente_arbol -> PASSED
+[19:56:10] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_05_aislamiento_operaciones_independientes -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_end_to_end.py::test_flujo1_list_completo -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_end_to_end.py::test_flujo2_stack_lifo -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_end_to_end.py::test_flujo3_tree_bst -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_end_to_end.py::test_flujo4_multi_instancia -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_end_to_end.py::test_flujo5_operaciones_rf_pendientes -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_performance.py::test_benchmark_1_cliente -> PASSED
+[19:56:11] [SYSTEM] tests/system/test_performance.py::test_benchmark_5_clientes -> PASSED
+[19:56:12] [SYSTEM] tests/system/test_performance.py::test_benchmark_10_clientes -> PASSED
+[19:56:14] [SYSTEM] tests/system/test_performance.py::test_degradacion_latencia -> PASSED
+[19:56:15] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso1_sin_separadores -> PASSED
+[19:56:15] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso2_tipo_invalido -> PASSED
+[19:56:15] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso3_id_inexistente -> PASSED
+[19:56:15] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso4_estructura_vacia -> PASSED
+[19:56:15] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso5_indice_fuera_rango -> PASSED
+[19:56:25] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_bombardeo_mensajes -> FAILED
+
+=== Fin de Ejecución con estado: 1 ===
+
+
+======================================================
+=== Ejecución iniciada a las: 20:15:12 ===
+======================================================
+
+[20:15:12] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_01_creacion_masiva_competitiva -> FAILED
+[20:15:12] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_02_escritura_concurrente_misma_lista -> PASSED
+[20:15:12] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_03_apilado_concurrente_misma_pila -> PASSED
+[20:15:12] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_04_insercion_concurrente_arbol -> PASSED
+[20:15:12] [SYSTEM] tests/system/test_concurrency.py::TestConcurrenciaSistema::test_conc_05_aislamiento_operaciones_independientes -> PASSED
+[20:15:13] [SYSTEM] tests/system/test_end_to_end.py::test_flujo1_list_completo -> PASSED
+[20:15:13] [SYSTEM] tests/system/test_end_to_end.py::test_flujo2_stack_lifo -> PASSED
+[20:15:13] [SYSTEM] tests/system/test_end_to_end.py::test_flujo3_tree_bst -> PASSED
+[20:15:13] [SYSTEM] tests/system/test_end_to_end.py::test_flujo4_multi_instancia -> PASSED
+[20:15:13] [SYSTEM] tests/system/test_end_to_end.py::test_flujo5_operaciones_rf_pendientes -> PASSED
+[20:15:13] [SYSTEM] tests/system/test_performance.py::test_benchmark_1_cliente -> PASSED
+[20:15:14] [SYSTEM] tests/system/test_performance.py::test_benchmark_5_clientes -> PASSED
+[20:15:15] [SYSTEM] tests/system/test_performance.py::test_benchmark_10_clientes -> PASSED
+[20:15:17] [SYSTEM] tests/system/test_performance.py::test_degradacion_latencia -> PASSED
+[20:15:18] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso1_sin_separadores -> PASSED
+[20:15:18] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso2_tipo_invalido -> PASSED
+[20:15:18] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso3_id_inexistente -> PASSED
+[20:15:18] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso4_estructura_vacia -> PASSED
+[20:15:18] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_caso5_indice_fuera_rango -> PASSED
+[20:15:28] [SYSTEM] tests/system/test_protocol_robustness.py::test_protocolo_bombardeo_mensajes -> FAILED
+
+=== Fin de Ejecución con estado: 1 ===
+

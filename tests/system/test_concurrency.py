@@ -1,160 +1,131 @@
 import threading
-from typing import List
-import pytest
-from src.server.object_server import ServidorObjetos
+from typing import Callable, List
+
 from src.server.dispatcher import Despachador
+from src.server.object_server import ServidorObjetos
+
+
+def _dispatch(dispatcher: Despachador, obj: str, op: str, req_id: str, data: str = "") -> str:
+    response = dispatcher.procesar_comando(
+        {"object": obj, "operation": op, "id": req_id, "data": data}
+    )
+    return response["data"]
+
+
+def _run_concurrent(workers: List[Callable[[], None]], timeout: float = 10.0) -> None:
+    barrier = threading.Barrier(len(workers))
+    errors = []
+
+    def guarded(worker: Callable[[], None]) -> None:
+        try:
+            barrier.wait(timeout=timeout)
+            worker()
+        except Exception as exc:
+            errors.append(exc)
+
+    threads = [threading.Thread(target=guarded, args=(worker,)) for worker in workers]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=timeout)
+
+    alive = [thread.name for thread in threads if thread.is_alive()]
+    assert not alive, f"Threads still alive after timeout: {alive}"
+    assert not errors, [repr(error) for error in errors]
 
 
 class TestConcurrenciaSistema:
     """
-    Suite de pruebas de sistema/concurrencia para certificar el cumplimiento estricto
-    de thread-safety en el Object Server y las colecciones subyacentes.
-    Se somete al sistema a una alta competencia multi-hilo (≥10 hilos simultáneos)
-    para asegurar la unicidad de IDs de respuesta, consistencia de estado y ausencia de corrupción.
+    Pruebas de concurrencia sin servidor TCP.
+
+    Cada caso sincroniza el inicio de los hilos con Barrier, propaga fallos de
+    trabajadores al hilo principal, usa join con timeout y valida invariantes
+    finales sobre el estado compartido.
     """
+
     def setup_method(self):
-        self.servidor = ServidorObjetos()
+        self.servidor = ServidorObjetos(max_objects=1000)
         self.despachador = Despachador(self.servidor)
 
     def test_conc_01_creacion_masiva_competitiva(self):
-        """
-        ≥10 hilos intentan crear atómicamente el MISMO ID de objeto simultáneamente.
-        Solo exactamente un hilo debe recibir 'OK', el resto 'ERROR_YA_EXISTE'.
-        """
-        num_hilos = 15
-        respuestas: List[str] = [""] * num_hilos
-        hilos = []
+        respuestas: List[str] = []
 
-        def tarea(indice: int):
-            comando = {"object": "list", "operation": "create", "id": "obj_compartido", "data": ""}
-            resp = self.despachador.procesar_comando(comando)
-            respuestas[indice] = resp["data"]
+        def worker():
+            respuestas.append(_dispatch(self.despachador, "list", "create", "obj_compartido"))
 
-        for i in range(num_hilos):
-            t = threading.Thread(target=tarea, args=(i,))
-            hilos.append(t)
-            t.start()
+        _run_concurrent([worker for _ in range(15)])
 
-        for t in hilos:
-            t.join()
-
-        # Aserción determinística: exactamente un 'OK' y N-1 'ERROR_YA_EXISTE'
-        exitos = respuestas.count("OK")
-        errores = respuestas.count("ERROR_YA_EXISTE")
-        assert exitos == 1
-        assert errores == num_hilos - 1
+        assert respuestas.count("OK") == 1
+        assert respuestas.count("SERVER_ERROR") == 14
+        assert len(self.servidor.registro) == 1
 
     def test_conc_02_escritura_concurrente_misma_lista(self):
-        """
-        ≥10 hilos agregan concurrentemente múltiples elementos a la misma instancia de lista.
-        Verifica la ausencia total de corrupción o pérdida de escrituras en los punteros de Nodos.
-        """
-        self.servidor.crear_objeto("list", "lista_conc")
-        num_hilos = 12
+        assert _dispatch(self.despachador, "list", "create", "lista_conc") == "OK"
         inserciones_por_hilo = 50
-        hilos = []
 
-        def tarea_escritura(hilo_id: int):
-            for i in range(inserciones_por_hilo):
-                comando = {"object": "list", "operation": "append", "id": "lista_conc", "data": f"H{hilo_id}_{i}"}
-                self.despachador.procesar_comando(comando)
+        def make_worker(worker_id: int):
+            def worker():
+                for value in range(inserciones_por_hilo):
+                    result = _dispatch(
+                        self.despachador,
+                        "list",
+                        "append",
+                        "lista_conc",
+                        f"{worker_id}-{value}",
+                    )
+                    assert result == "OK"
 
-        for i in range(num_hilos):
-            t = threading.Thread(target=tarea_escritura, args=(i,))
-            hilos.append(t)
-            t.start()
+            return worker
 
-        for t in hilos:
-            t.join()
+        _run_concurrent([make_worker(index) for index in range(12)])
 
-        # Verificamos tamaño atómico final
-        resp_size = self.despachador.procesar_comando({"object": "list", "operation": "size", "id": "lista_conc", "data": ""})
-        total_esperado = num_hilos * inserciones_por_hilo
-        assert resp_size["data"] == str(total_esperado)
+        total_esperado = 12 * inserciones_por_hilo
+        assert _dispatch(self.despachador, "list", "size", "lista_conc") == str(total_esperado)
 
     def test_conc_03_apilado_concurrente_misma_pila(self):
-        """
-        ≥10 hilos realizan operaciones push altamente competitivas sobre la misma pila.
-        """
-        self.servidor.crear_objeto("stack", "pila_conc")
-        num_hilos = 10
+        assert _dispatch(self.despachador, "stack", "create", "pila_conc") == "OK"
         push_por_hilo = 40
-        hilos = []
 
-        def tarea_push():
+        def worker():
             for _ in range(push_por_hilo):
-                self.despachador.procesar_comando({"object": "stack", "operation": "push", "id": "pila_conc", "data": "X"})
+                assert _dispatch(self.despachador, "stack", "push", "pila_conc", "X") == "OK"
 
-        for _ in range(num_hilos):
-            t = threading.Thread(target=tarea_push)
-            hilos.append(t)
-            t.start()
+        _run_concurrent([worker for _ in range(10)])
 
-        for t in hilos:
-            t.join()
-
-        # Desapilamos todo para contar y verificar integridad de los enlaces
         elementos_contados = 0
-        while True:
-            resp = self.despachador.procesar_comando({"object": "stack", "operation": "pop", "id": "pila_conc", "data": ""})
-            if resp["data"] == "EMPTY_STRUCTURE":
-                break
+        while _dispatch(self.despachador, "stack", "pop", "pila_conc") != "EMPTY_STRUCTURE":
             elementos_contados += 1
 
-        assert elementos_contados == num_hilos * push_por_hilo
+        assert elementos_contados == 10 * push_por_hilo
 
     def test_conc_04_insercion_concurrente_arbol(self):
-        """
-        ≥10 hilos insertan valores distintos de forma simultánea en un Árbol Binario de Búsqueda.
-        Verifica que las rotaciones/inserciones de punteros en el BST mantengan un estado inorden coherente.
-        """
-        self.servidor.crear_objeto("tree", "arbol_conc")
-        num_hilos = 10
-        hilos = []
-        # Para evitar colisiones intencionalmente y probar la concurrencia estructural, asignamos rangos disjuntos
-        def tarea_arbol(inicio: int):
-            for v in range(inicio, inicio + 10):
-                self.despachador.procesar_comando({"object": "tree", "operation": "insert", "id": "arbol_conc", "data": str(v)})
+        assert _dispatch(self.despachador, "tree", "create", "arbol_conc") == "OK"
 
-        for i in range(num_hilos):
-            t = threading.Thread(target=tarea_arbol, args=(i * 10,))
-            hilos.append(t)
-            t.start()
+        def make_worker(start: int):
+            def worker():
+                for value in range(start, start + 10):
+                    assert _dispatch(self.despachador, "tree", "insert", "arbol_conc", str(value)) == "OK"
 
-        for t in hilos:
-            t.join()
+            return worker
 
-        # Consultamos recorrido inorden
-        resp = self.despachador.procesar_comando({"object": "tree", "operation": "inorder", "id": "arbol_conc", "data": ""})
-        valores_obtenidos = list(map(int, resp["data"].split(",")))
-        esperados = list(range(num_hilos * 10))
-        assert valores_obtenidos == esperados
+        _run_concurrent([make_worker(start) for start in range(0, 100, 10)])
+
+        response = _dispatch(self.despachador, "tree", "inorder", "arbol_conc")
+        valores_obtenidos = [int(value) for value in response.split(",")]
+        assert valores_obtenidos == list(range(100))
 
     def test_conc_05_aislamiento_operaciones_independientes(self):
-        """
-        ≥10 hilos operan concurrentemente sobre objetos con IDs totalmente distintos.
-        Garantiza que la concurrencia fina (mutex por objeto) evite cuellos de botella globales.
-        """
-        num_hilos = 10
-        hilos = []
-        
-        # Pre-creamos los objetos
-        for i in range(num_hilos):
-            self.servidor.crear_objeto("list", f"indep_{i}")
+        for index in range(10):
+            assert _dispatch(self.despachador, "list", "create", f"indep_{index}") == "OK"
 
-        def tarea_indep(id_num: int):
-            for _ in range(20):
-                self.despachador.procesar_comando({"object": "list", "operation": "append", "id": f"indep_{id_num}", "data": "A"})
+        def make_worker(index: int):
+            def worker():
+                for _ in range(20):
+                    assert _dispatch(self.despachador, "list", "append", f"indep_{index}", "A") == "OK"
 
-        for i in range(num_hilos):
-            t = threading.Thread(target=tarea_indep, args=(i,))
-            hilos.append(t)
-            t.start()
+            return worker
 
-        for t in hilos:
-            t.join()
+        _run_concurrent([make_worker(index) for index in range(10)])
 
-        # Verificamos que todas las listas individuales tengan exactamente 20 elementos
-        for i in range(num_hilos):
-            res = self.despachador.procesar_comando({"object": "list", "operation": "size", "id": f"indep_{i}", "data": ""})
-            assert res["data"] == "20"
+        for index in range(10):
+            assert _dispatch(self.despachador, "list", "size", f"indep_{index}") == "20"

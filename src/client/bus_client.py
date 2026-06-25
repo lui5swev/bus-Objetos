@@ -388,7 +388,7 @@ class BusClient:
 
 
 # Función principal
-def run_client() -> None:
+def run_client() -> None:  # pragma: no cover
     """
     Ejecuta el cliente conectándose al servidor.
     """
