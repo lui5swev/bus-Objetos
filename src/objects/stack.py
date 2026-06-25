@@ -37,7 +37,7 @@ class DynamicStack:
                 return EMPTY_STRUCTURE
             value = self.top.value
             self.top = self.top.next
-            return value
+            return "0"
 
     def peek(self) -> Any:
         """RF12: Peek value."""
