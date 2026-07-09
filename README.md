@@ -25,6 +25,38 @@ Ejecutar concurrencia sin servidor TCP:
 make test_concurrency
 ```
 
+Ejecutar la aplicacion web con el BusServer embebido:
+
+```bash
+make run_app
+```
+
+La interfaz queda disponible en:
+
+```bash
+http://localhost:8000
+```
+
+Para permitir que un usuario externo use la app, se debe forwardear/publicar el
+puerto HTTP `8000`. El servidor TCP interno del bus usa `127.0.0.1:8888` y no
+necesita exponerse hacia fuera.
+
+La interfaz no realiza polling automatico contra el bus. Al cargar la UI,
+el backend web crea una sesion persistente por navegador y mantiene una unica
+conexion TCP hacia el BusServer para esa sesion. Las operaciones reutilizan esa
+conexion y la liberan cuando el navegador cierra la pagina o llama a
+`/api/session/disconnect`.
+
+En modo web, el BusServer se ejecuta sin timeout por cliente para que la sesion
+persistente no se cierre por inactividad.
+
+Si se prefiere ejecutar los componentes por separado:
+
+```bash
+make run_bus
+make run_web
+```
+
 Generar cobertura XML y HTML con umbral minimo:
 
 ```bash

@@ -28,7 +28,13 @@ logger = logging.getLogger('BusServer')
 class BusServer:
     """Servidor TCP multi-cliente para el bus de objetos."""
     
-    def __init__(self, host: str = 'localhost', port: int = 8888, max_objects: int = 100):
+    def __init__(
+        self,
+        host: str = 'localhost',
+        port: int = 8888,
+        max_objects: int = 100,
+        client_timeout: Optional[float] = 30.0,
+    ):
         """
         Inicializa el servidor.
 
@@ -36,12 +42,14 @@ class BusServer:
             host: Dirección IP para escuchar (default: 'localhost')
             port: Puerto para escuchar (default: 8888)
             max_objects: Máximo número de instancias concurrentes (default: 100)
+            client_timeout: Timeout por cliente en segundos. Use None para conexiones persistentes.
 
         Note: Los IDs de clientes y objetos son strings para garantizar consistencia con el protocolo.
         """
         self.host = host
         self.port = port
         self.max_objects = max_objects
+        self.client_timeout = client_timeout
         self.server_socket: Optional[socket.socket] = None
         self.running = False
 
@@ -109,7 +117,7 @@ class BusServer:
             client_id: ID único del cliente
         """
         try:
-            client_socket.settimeout(30.0)  # Timeout de 30 segundos
+            client_socket.settimeout(self.client_timeout)
             
             while self.running:
                 try:
@@ -215,8 +223,20 @@ if __name__ == "__main__":
     parser.add_argument('--host', default='localhost', help='Host para escuchar (default: localhost)')
     parser.add_argument('--port', type=int, default=8888, help='Puerto para escuchar (default: 8888)')
     parser.add_argument('--max-objects', type=int, default=100, help='Máximo número de instancias concurrentes (default: 100)')
+    parser.add_argument(
+        '--client-timeout',
+        type=float,
+        default=30.0,
+        help='Timeout por cliente en segundos. Use 0 para conexiones persistentes.',
+    )
 
     args = parser.parse_args()
+    client_timeout = None if args.client_timeout <= 0 else args.client_timeout
 
-    server = BusServer(host=args.host, port=args.port, max_objects=args.max_objects)
+    server = BusServer(
+        host=args.host,
+        port=args.port,
+        max_objects=args.max_objects,
+        client_timeout=client_timeout,
+    )
     server.start()

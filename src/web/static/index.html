@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bus de Objetos</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Bus de Objetos Distribuido</p>
+        <h1>Consola Web</h1>
+      </div>
+      <div id="status" class="status">Conectando sesion...</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <div class="field-row">
+          <label for="object-type">Objeto</label>
+          <select id="object-type">
+            <option value="list">Lista</option>
+            <option value="stack">Pila</option>
+            <option value="tree">Arbol</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="operation">Operacion</label>
+          <select id="operation"></select>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            ID
+            <input id="object-id" type="text" placeholder="Ej: 1">
+          </label>
+          <label>
+            Valor
+            <input id="value" type="text" placeholder="Ej: 42">
+          </label>
+          <label>
+            Indice
+            <input id="index" type="number" placeholder="Ej: 0">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="execute" type="button">Ejecutar</button>
+          <button id="clear-log" type="button" class="secondary">Limpiar salida</button>
+        </div>
+      </section>
+
+      <section class="panel objects">
+        <div class="panel-head">
+          <h2>Objetos creados</h2>
+          <button id="clear-objects" type="button" class="secondary">Vaciar</button>
+        </div>
+        <ul id="object-list" class="object-list"></ul>
+      </section>
+
+      <section class="panel raw">
+        <h2>Comando crudo</h2>
+        <textarea id="raw-message" rows="3" placeholder="LIST|SIZE|1|"></textarea>
+        <button id="send-raw" type="button" class="secondary">Enviar raw</button>
+      </section>
+
+      <section class="panel output">
+        <h2>Salida</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
