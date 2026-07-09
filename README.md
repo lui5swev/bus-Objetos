@@ -25,7 +25,9 @@ Ejecutar concurrencia sin servidor TCP:
 make test_concurrency
 ```
 
-Ejecutar la aplicacion web con el BusServer embebido:
+## Etapa 6 - UAT web y demo con tunel
+
+Ejecutar la aplicacion web con el BusServer embebido para UAT y demo:
 
 ```bash
 make run_app
@@ -40,6 +42,15 @@ http://localhost:8000
 Para permitir que un usuario externo use la app, se debe forwardear/publicar el
 puerto HTTP `8000`. El servidor TCP interno del bus usa `127.0.0.1:8888` y no
 necesita exponerse hacia fuera.
+
+Ejemplos de tunel para publicar solo la interfaz HTTP:
+
+```bash
+ngrok http <PUERTO_WEB>
+cloudflared tunnel --url http://localhost:<PUERTO_WEB>
+```
+
+Para la configuracion por defecto, `<PUERTO_WEB>` es `8000`.
 
 La interfaz no realiza polling automatico contra el bus. Al cargar la UI,
 el backend web crea una sesion persistente por navegador y mantiene una unica

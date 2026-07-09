@@ -127,6 +127,13 @@ textarea {
   background: #fbfdfe;
 }
 
+input:disabled {
+  border-color: #d9e2e6;
+  color: #8a989f;
+  background: #eef3f5;
+  cursor: not-allowed;
+}
+
 textarea {
   resize: vertical;
 }
@@ -175,19 +182,27 @@ button.secondary:hover {
 }
 
 .object-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 9px 10px;
   background: #fbfdfe;
 }
 
+.object-summary {
+  display: grid;
+  gap: 5px;
+}
+
 .object-list code {
   color: var(--accent-strong);
   font-weight: 800;
+}
+
+.object-list small {
+  color: var(--muted);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .raw {

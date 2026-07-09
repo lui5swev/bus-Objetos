@@ -13,6 +13,36 @@ const operations = {
   tree: ["create", "insert", "search", "delete", "inorder", "height", "destroy"],
 };
 
+const fieldsByOperation = {
+  list: {
+    create: [],
+    insert: ["id", "value"],
+    get: ["id", "index"],
+    remove: ["id", "index"],
+    size: ["id"],
+    contains: ["id", "value"],
+    clear: ["id"],
+    destroy: ["id"],
+  },
+  stack: {
+    create: [],
+    push: ["id", "value"],
+    pop: ["id"],
+    peek: ["id"],
+    is_empty: ["id"],
+    destroy: ["id"],
+  },
+  tree: {
+    create: [],
+    insert: ["id", "value"],
+    search: ["id", "value"],
+    delete: ["id", "value"],
+    inorder: ["id"],
+    height: ["id"],
+    destroy: ["id"],
+  },
+};
+
 const objectType = document.querySelector("#object-type");
 const operation = document.querySelector("#operation");
 const objectId = document.querySelector("#object-id");
@@ -25,6 +55,12 @@ const rawMessage = document.querySelector("#raw-message");
 
 const createdObjects = [];
 let sessionId = null;
+
+const inputFields = {
+  id: objectId,
+  value,
+  index,
+};
 
 function appendLog(title, payload) {
   const now = new Date().toLocaleTimeString();
@@ -39,6 +75,17 @@ function refreshOperations() {
     option.textContent = name;
     operation.appendChild(option);
   });
+  refreshFieldAvailability();
+}
+
+function refreshFieldAvailability() {
+  const requiredFields = fieldsByOperation[objectType.value][operation.value] || [];
+
+  Object.entries(inputFields).forEach(([fieldName, input]) => {
+    const enabled = requiredFields.includes(fieldName);
+    input.disabled = !enabled;
+    input.required = enabled;
+  });
 }
 
 function refreshObjectList() {
@@ -52,20 +99,126 @@ function refreshObjectList() {
 
   createdObjects.forEach((item) => {
     const li = document.createElement("li");
-    const text = document.createElement("span");
-    text.innerHTML = `${item.type} <code>${item.id}</code>`;
-    const useButton = document.createElement("button");
-    useButton.type = "button";
-    useButton.className = "secondary";
-    useButton.textContent = "Usar";
-    useButton.addEventListener("click", () => {
-      objectType.value = item.type;
-      refreshOperations();
-      objectId.value = item.id;
-    });
-    li.append(text, useButton);
+    const summary = document.createElement("div");
+    summary.className = "object-summary";
+
+    const title = document.createElement("span");
+    title.textContent = item.type;
+
+    const code = document.createElement("code");
+    code.textContent = item.id;
+    title.append(" ", code);
+
+    const state = document.createElement("small");
+    state.textContent = formatObjectState(item);
+
+    summary.append(title, state);
+    li.append(summary);
     objectList.appendChild(li);
   });
+}
+
+function emptyStateFor(type) {
+  if (["list", "stack", "tree"].includes(type)) {
+    return [];
+  }
+  return null;
+}
+
+function findCreatedObject(type, id) {
+  return createdObjects.find((item) => item.type === type && item.id === String(id));
+}
+
+function removeCreatedObject(type, id) {
+  const indexToRemove = createdObjects.findIndex(
+    (item) => item.type === type && item.id === String(id)
+  );
+  if (indexToRemove >= 0) {
+    createdObjects.splice(indexToRemove, 1);
+  }
+}
+
+function displayValue(rawValue) {
+  const trimmed = String(rawValue).trim();
+  if (trimmed !== "" && !Number.isNaN(Number(trimmed))) {
+    return Number(trimmed);
+  }
+  return trimmed;
+}
+
+function compareValues(left, right) {
+  if (typeof left === "number" && typeof right === "number") {
+    return left - right;
+  }
+  return String(left).localeCompare(String(right), "es", { numeric: true });
+}
+
+function stateAsList(state) {
+  return `[${state.map((item) => String(item)).join(", ")}]`;
+}
+
+function formatObjectState(item) {
+  if (!Array.isArray(item.state)) {
+    return "Estado no disponible";
+  }
+
+  if (item.type === "tree") {
+    return `Inorden: ${stateAsList(item.state)}`;
+  }
+
+  if (item.type === "stack") {
+    const top = item.state.length > 0 ? ` | tope: ${item.state[item.state.length - 1]}` : "";
+    return `Contenido: ${stateAsList(item.state)}${top}`;
+  }
+
+  return `Contenido: ${stateAsList(item.state)}`;
+}
+
+function updateObjectState(type, op, payload, data) {
+  if (op === "destroy") {
+    removeCreatedObject(type, payload.id);
+    return;
+  }
+
+  const item = findCreatedObject(type, payload.id);
+  if (!item || !Array.isArray(item.state)) {
+    return;
+  }
+
+  if (type === "list") {
+    if (op === "insert") {
+      item.state.push(displayValue(payload.value));
+    } else if (op === "remove") {
+      const removeIndex = Number(payload.index);
+      if (Number.isInteger(removeIndex) && removeIndex >= 0 && removeIndex < item.state.length) {
+        item.state.splice(removeIndex, 1);
+      }
+    } else if (op === "clear") {
+      item.state = [];
+    }
+  }
+
+  if (type === "stack") {
+    if (op === "push") {
+      item.state.push(displayValue(payload.value));
+    } else if (op === "pop" && item.state.length > 0) {
+      item.state.pop();
+    }
+  }
+
+  if (type === "tree") {
+    if (op === "insert") {
+      const nextValue = displayValue(payload.value);
+      if (!item.state.includes(nextValue)) {
+        item.state.push(nextValue);
+        item.state.sort(compareValues);
+      }
+    } else if (op === "delete") {
+      item.state = item.state.filter((current) => current !== displayValue(payload.value));
+    } else if (op === "inorder" && typeof data.result === "string") {
+      item.state = data.result === "" ? [] : data.result.split(",").map(displayValue);
+    }
+  }
 }
 
 function payloadForCurrentOperation() {
@@ -145,8 +298,11 @@ async function executeOperation() {
   appendLog(`${type}.${op}`, data);
 
   if (response.ok && op === "create" && data.result) {
-    createdObjects.unshift({ type, id: String(data.result) });
+    createdObjects.unshift({ type, id: String(data.result), state: emptyStateFor(type) });
     objectId.value = data.result;
+    refreshObjectList();
+  } else if (response.ok) {
+    updateObjectState(type, op, payload, data);
     refreshObjectList();
   }
 }
@@ -181,6 +337,7 @@ document.querySelector("#clear-objects").addEventListener("click", () => {
   refreshObjectList();
 });
 objectType.addEventListener("change", refreshOperations);
+operation.addEventListener("change", refreshFieldAvailability);
 window.addEventListener("pagehide", disconnectSession);
 
 refreshOperations();
